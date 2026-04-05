@@ -132,7 +132,7 @@ export default function InterviewSetupPage() {
               <input
                 type="range"
                 min="3"
-                max="10"
+                max="15"
                 value={formData.numberOfQuestions}
                 onChange={(e) =>
                   setFormData({ ...formData, numberOfQuestions: parseInt(e.target.value) })
@@ -141,7 +141,7 @@ export default function InterviewSetupPage() {
               />
               <div className="flex justify-between text-xs text-gray-500 mt-1">
                 <span>3</span>
-                <span>10</span>
+                <span>15</span>
               </div>
             </div>
 

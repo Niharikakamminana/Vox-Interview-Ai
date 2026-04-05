@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { config } from '../../config/env.js';
+import { INTERVIEW_MAX_QUESTIONS, INTERVIEW_MIN_QUESTIONS } from '../../config/interview-limits.js';
 
 const openai = new OpenAI({
   apiKey: config.openai.apiKey
@@ -207,15 +208,15 @@ Task: Extract the number of questions from the response.
 
 Rules:
 - Extract number from text (e.g., "five" → 5, "7 questions" → 7)
-- Clamp between 3 and 10
+- Clamp between ${INTERVIEW_MIN_QUESTIONS} and ${INTERVIEW_MAX_QUESTIONS}
 - If no valid number found, ask for clarification
 
 Return JSON:
 {
   "isValid": true/false,
-  "extractedValue": 5 (number between 3-10) or null,
+  "extractedValue": 5 (number between ${INTERVIEW_MIN_QUESTIONS}-${INTERVIEW_MAX_QUESTIONS}) or null,
   "clarificationNeeded": true/false,
-  "clarificationQuestion": "How many questions would you like? Please choose a number between 3 and 10." (only if needed),
+  "clarificationQuestion": "How many questions would you like? Please choose a number between ${INTERVIEW_MIN_QUESTIONS} and ${INTERVIEW_MAX_QUESTIONS}." (only if needed),
   "conversationalResponse": "Perfect! I'll prepare [N] questions for your interview." (only if valid)
 }`;
         break;
@@ -235,10 +236,26 @@ Return JSON:
     });
 
     const content = response.choices[0].message.content || '{}';
-    const result = JSON.parse(content);
-    
+    const result = JSON.parse(content) as Record<string, unknown>;
+
+    if (expectedType === 'numberOfQuestions' && result.extractedValue != null && result.isValid) {
+      const n = Math.round(Number(result.extractedValue));
+      if (Number.isFinite(n)) {
+        result.extractedValue = Math.max(
+          INTERVIEW_MIN_QUESTIONS,
+          Math.min(INTERVIEW_MAX_QUESTIONS, n)
+        );
+      }
+    }
+
     console.log(`[${timestamp}] ✅ GPT validation result:`, result);
-    return result;
+    return result as {
+      isValid: boolean;
+      extractedValue: string | string[] | number | null;
+      clarificationNeeded: boolean;
+      clarificationQuestion?: string;
+      conversationalResponse?: string;
+    };
   } catch (error) {
     console.error(`[${timestamp}] ❌ GPT validation error:`, error);
     // Fallback to invalid with generic clarification

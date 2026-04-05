@@ -130,7 +130,7 @@ export default function McqPage() {
               )}
 
               <Button onClick={handleGenerate} isLoading={isGenerating} disabled={isGenerating} size="lg">
-                {isGenerating ? 'Generating…' : 'Generate 10 Questions'}
+                {isGenerating ? 'Generating…' : 'Generate 20 Questions'}
               </Button>
             </div>
           </div>

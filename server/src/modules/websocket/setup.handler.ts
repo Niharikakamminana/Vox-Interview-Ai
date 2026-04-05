@@ -1,4 +1,5 @@
 import { WebSocket } from 'ws';
+import { INTERVIEW_MAX_QUESTIONS, INTERVIEW_MIN_QUESTIONS } from '../../config/interview-limits.js';
 import { textToSpeech } from '../ai/audio.service.js';
 import { validateAndExtractSetupAnswer } from '../ai/gpt.service.js';
 
@@ -138,7 +139,7 @@ export const handleSetupResponse = async (
         session.setupData.experienceLevel = validationResult.extractedValue as string;
         session.setupPhase = 'questions';
         nextMessage = validationResult.conversationalResponse! + 
-          " Finally, how many questions would you like? Please say a number between 3 and 10.";
+          ` Finally, how many questions would you like? Please say a number between ${INTERVIEW_MIN_QUESTIONS} and ${INTERVIEW_MAX_QUESTIONS}.`;
         session.lastSetupQuestion = "How many questions would you like?";
       }
       break;

@@ -18,8 +18,10 @@ export interface McqQuestionForClient {
   options: string[];
 }
 
-const NUM_QUESTIONS = 10;
+const NUM_QUESTIONS = 20;
 const OPTIONS_PER_QUESTION = 4;
+const MCQ_APTITUDE_COUNT = Math.floor(NUM_QUESTIONS / 2);
+const MCQ_JOB_RELATED_COUNT = NUM_QUESTIONS - MCQ_APTITUDE_COUNT;
 
 // In-memory store: sessionId -> full questions (with correctIndex) for grading
 const sessionStore = new Map<string, { questions: McqQuestion[]; jobTitle?: string; jobDescription: string }>();
@@ -29,7 +31,7 @@ function generateSessionId(): string {
 }
 
 /**
- * Generate 10 MCQs: mix of aptitude and job-description related. Half and half.
+ * Generate MCQs: mix of aptitude and job-description related (split roughly in half).
  */
 export async function generateMcqQuestions(
   jobDescription: string,
@@ -46,8 +48,8 @@ ${jobDescription.trim().slice(0, 4000)}
 Create EXACTLY ${NUM_QUESTIONS} multiple-choice questions with EXACTLY ${OPTIONS_PER_QUESTION} options each.
 
 REQUIREMENTS:
-- First 5 questions: APTITUDE (numerical reasoning, logical reasoning, verbal, or general aptitude). Keep them generic but professional.
-- Next 5 questions: DIRECTLY RELATED to the job description and role (skills, domain, tools, or scenarios from the JD).
+- First ${MCQ_APTITUDE_COUNT} questions: APTITUDE (numerical reasoning, logical reasoning, verbal, or general aptitude). Keep them generic but professional.
+- Next ${MCQ_JOB_RELATED_COUNT} questions: DIRECTLY RELATED to the job description and role (skills, domain, tools, or scenarios from the JD).
 - Each question must have exactly 4 options (A, B, C, D). One correct answer.
 - Use clear, unambiguous wording. correctIndex is 0-based (0 = first option, 3 = fourth option).
 
@@ -183,7 +185,7 @@ export async function generateMcqFeedback(
     )
     .join('\n');
 
-  const prompt = `You are a career coach. A candidate just completed a 10-question MCQ quiz (mix of aptitude and job-related) for this role:
+  const prompt = `You are a career coach. A candidate just completed a ${result.total}-question MCQ quiz (mix of aptitude and job-related) for this role:
 
 Job Title: ${jobTitle || 'General'}
 Job Description (brief): ${jobDescription.slice(0, 1500)}

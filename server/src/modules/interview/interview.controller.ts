@@ -1,4 +1,5 @@
 import { Request, Response } from 'express';
+import { INTERVIEW_MAX_QUESTIONS, INTERVIEW_MIN_QUESTIONS } from '../../config/interview-limits.js';
 import { prisma } from '../../prisma/client.js';
 
 // Create Interview
@@ -8,8 +9,16 @@ export const createInterview = async (req: Request, res: Response): Promise<void
     const { role, interviewType, techStack, experienceLevel, numberOfQuestions } = req.body;
 
     // Validation
-    if (!role || !interviewType || !experienceLevel || !numberOfQuestions) {
+    if (!role || !interviewType || !experienceLevel || numberOfQuestions === undefined || numberOfQuestions === null) {
       res.status(400).json({ error: 'Missing required fields' });
+      return;
+    }
+
+    const n = parseInt(String(numberOfQuestions), 10);
+    if (!Number.isFinite(n) || n < INTERVIEW_MIN_QUESTIONS || n > INTERVIEW_MAX_QUESTIONS) {
+      res.status(400).json({
+        error: `numberOfQuestions must be between ${INTERVIEW_MIN_QUESTIONS} and ${INTERVIEW_MAX_QUESTIONS}`,
+      });
       return;
     }
 
@@ -20,7 +29,7 @@ export const createInterview = async (req: Request, res: Response): Promise<void
         interviewType,
         techStack: techStack || [],
         experienceLevel,
-        numberOfQuestions: parseInt(numberOfQuestions),
+        numberOfQuestions: n,
         status: 'pending' // pending, in_progress, completed
       }
     });
