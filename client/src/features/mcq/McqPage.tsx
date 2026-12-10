@@ -113,7 +113,7 @@ export default function McqPage() {
                 </label>
                 <textarea id="mcq-job-desc" value={jobDescription}
                   onChange={(e) => setJobDescription(e.target.value)}
-                  placeholder="Paste the job description here. We'll generate 5 aptitude + 5 job-related MCQs."
+                  placeholder="Paste the job description here. We'll generate 10 aptitude + 10 job-related MCQs."
                   rows={6}
                   style={{ ...darkInput, resize: 'vertical' }}
                   onFocus={(e) => { e.target.style.borderColor = '#6366f1'; e.target.style.boxShadow = '0 0 0 3px rgba(99,102,241,.18)'; }}
