@@ -1,4 +1,4 @@
-# PrepGenie - Backend Server
+# Vox Interview AI - Backend Server
 
 Backend server for the AI Voice Interview Simulator built with Node.js, Express, TypeScript, and PostgreSQL.
 

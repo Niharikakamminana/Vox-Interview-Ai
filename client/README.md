@@ -1,4 +1,4 @@
-# PrepGenie - Frontend
+# Vox Interview AI - Frontend
 
 Frontend application for the AI Voice Interview Simulator built with React, TypeScript, Vite, and TailwindCSS.
 
