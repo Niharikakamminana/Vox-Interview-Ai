@@ -12,6 +12,16 @@ A full-stack web application that simulates real-life interviews using AI. Users
 - **Interview History** - Track all past interviews and review feedback
 - **Secure Authentication** - JWT-based auth with password hashing
 
+
+## Application Screenshots
+
+### Dashboard
+![Vox Interview AI Dashboard](docs/images/dashboard.png)
+
+### Live Voice Interview
+![Vox Interview AI Live Interview](docs/images/live-interview.png)
+
+---
 ## Tech Stack
 
 ### Frontend
