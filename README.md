@@ -21,6 +21,8 @@ A full-stack web application that simulates real-life interviews using AI. Users
 ### Live Voice Interview
 ![Vox Interview AI Live Interview](docs/images/live-interview.png)
 
+### AI Interview Feedback
+![Vox Interview AI Feedback](docs/images/feedback.png)
 ---
 ## Tech Stack
 
